@@ -12,35 +12,35 @@ An AI stylist that builds outfits from the clothes you already own.<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/fitcheck-dark.svg">
-  <a href="https://fitcheck.space"><img src="banner/fitcheck-light.svg" width="100%" alt="A cloud, a sweater, trousers and a shoe drawn with one line"></a>
+  <img src="banner/fitcheck-light.svg" width="100%" alt="A cloud, a sweater, trousers and a shoe drawn with one line">
 </picture>
 
 ### Open source
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/parity-dark.svg">
-  <a href="https://github.com/1curafu/parity"><img src="banner/parity-light.svg" align="left" width="60" height="52" alt=""></a>
+  <img src="banner/parity-light.svg" align="left" width="60" height="52" alt="">
 </picture>
 
 **[Parity](https://github.com/1curafu/parity)**<br>See what changed between the design and the build.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/agent-island-dark.svg">
-  <a href="https://github.com/1curafu/agent-island"><img src="banner/agent-island-light.svg" align="left" width="60" height="52" alt=""></a>
+  <img src="banner/agent-island-light.svg" align="left" width="60" height="52" alt="">
 </picture>
 
 **[Agent Island](https://github.com/1curafu/agent-island)**<br>Answer your coding agents from the MacBook notch.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/blender-dark.svg">
-  <a href="https://github.com/1curafu/blender-3d-video"><img src="banner/blender-light.svg" align="left" width="60" height="52" alt=""></a>
+  <img src="banner/blender-light.svg" align="left" width="60" height="52" alt="">
 </picture>
 
 **[Blender 3D and Video](https://github.com/1curafu/blender-3d-video)**<br>Describe a scene, get a finished render.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/after-effects-dark.svg">
-  <a href="https://github.com/1curafu/after-effects-video"><img src="banner/after-effects-light.svg" align="left" width="60" height="52" alt=""></a>
+  <img src="banner/after-effects-light.svg" align="left" width="60" height="52" alt="">
 </picture>
 
 **[After Effects Video](https://github.com/1curafu/after-effects-video)**<br>Describe a video, get an editable project.
