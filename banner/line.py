@@ -1,5 +1,4 @@
-"""The name as one continuous line. points() -> x, y, width; dots() -> the dots of the i. Height 1 is the height of a small letter."""
-import numpy as np
+"""The handwriting: every letter as points of one line. Height 1 is the height of a small letter."""
 
 # every letter starts and ends low, where the next one joins: (points, width)
 ABC = {
@@ -26,7 +25,6 @@ ABC = {
     't': ([(.3, 1.0), (.44, 1.62), (.36, .9), (.3, .25), (.46, .0)], .74),
     'w': ([(.2, .65), (.34, 1.02), (.28, .35), (.46, .01), (.74, .35), (.86, 1.02), (.8, .35), (.98, .01), (1.26, .4), (1.36, 1.0), (1.5, .84)], 1.66),
 }
-TEXT, WIDTH = 'Mykhailo Khimich', 22.8                                   # WIDTH: what the picture shows from edge to edge
 SLANT, THIN, THICK = .30, .024, .092
 
 
@@ -42,37 +40,3 @@ def write(text, gap=.72):                                                 # line
         if c not in 'ow': P.append((x, .27))
     P[-1] = (x + .1, .1); P += [(x + 1.1, .22), (x + 2.2, .3)]
     return P, D, B, x
-
-
-def layout():
-    P, D, _, x = write(TEXT); return np.array(P, float), np.array(D), x
-
-
-def place(x, y, end): return x + SLANT * y - end / 2 - .15, y - .5
-
-
-def dots():
-    P, D, end = layout(); x, y = place(D[:, 0], D[:, 1], end); return list(zip(x, y, [THICK * .92] * len(D)))
-
-
-def points(n=3000):
-    P, _, end = layout(); P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
-    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1) ** .5)]; C = []
-    for i in range(1, len(P) - 2):                                       # centripetal Catmull-Rom: no overshoot at the tips
-        a, b, c, d = t[i - 1:i + 3]; u = np.linspace(b, c, 60, endpoint=False)[:, None]; p, q, r, s = P[i - 1:i + 3]
-        A = (b - u) / (b - a) * p + (u - a) / (b - a) * q; B = (c - u) / (c - b) * q + (u - b) / (c - b) * r; D = (d - u) / (d - c) * r + (u - c) / (d - c) * s
-        E = (c - u) / (c - a) * A + (u - a) / (c - a) * B; F = (d - u) / (d - b) * B + (u - b) / (d - b) * D
-        C.append((c - u) / (c - b) * E + (u - b) / (c - b) * F)
-    C = np.vstack(C); C = np.c_[place(C[:, 0], C[:, 1], end)]
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; g = np.linspace(0, s[-1], n); step = g[1]
-    def blur(v, w): w = int(w / step) | 1; h = np.hanning(w + 2)[1:-1]; return np.convolve(np.pad(v, w // 2, 'edge'), h / h.sum(), 'valid')
-    x, y = blur(np.interp(g, s, C[:, 0]), .26), blur(np.interp(g, s, C[:, 1]), .26)                     # a hand has no corners
-    k = blur(np.clip(-np.gradient(y, g) * 1.15, 0, 1) ** 1.7, .3)                                        # the brush is pressed on the way down
-    return x, y, (THIN + (THICK - THIN) * k) * np.clip(np.minimum(g, g[-1] - g) / 2., 0, 1) ** .8
-
-
-if __name__ == '__main__':
-    import sys; from PIL import Image, ImageDraw
-    S = 3200 / WIDTH; im = Image.new('L', (3200, 800), 255); d = ImageDraw.Draw(im)
-    for a, b, c in list(zip(*points(24000))) + dots(): a, b, c = a * S + 1600, 400 - b * S, c * S; d.ellipse((a - c, b - c, a + c, b + c), fill=0)
-    im.resize((1600, 400), Image.LANCZOS).save(sys.argv[1])

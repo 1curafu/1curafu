@@ -1,8 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="banner/still-dark.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="banner/still-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="banner/banner-dark.webp">
-  <img src="banner/banner-light.webp" width="100%" alt="Mykhailo Khimich, written in one line of ink that turns in space">
+  <source media="(prefers-color-scheme: dark)" srcset="banner/name-dark.svg">
+  <img src="banner/name-light.svg" width="100%" alt="Mykhailo Khimich, written with one line">
 </picture>
 
 ### I make [Fitcheck](https://fitcheck.space)

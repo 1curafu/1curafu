@@ -36,7 +36,7 @@ def svg(name, strokes, size, scale, origin, seconds, delay=0., thin=.013, thick=
         more = [f'<circle cx="{origin[0] + a * scale:.1f}" cy="{origin[1] - b * scale:.1f}" r="{thick * .95 * scale:.1f}"/>' for a, b in dots] + [f'<path d="M{origin[0] + a * scale:.1f} {origin[1] - b * scale:.1f}L{origin[0] + c * scale:.1f} {origin[1] - d * scale:.1f}" stroke-width="{thick * scale:.1f}"/>' for (a, b), (c, d) in bars]
         more = f'<g class="q" fill="{ink}" stroke="{ink}" stroke-width="0" stroke-linecap="round">{"".join(more)}</g>' if more else ''
         words = more + ''.join(f'<text x="{a:.0f}" y="{b:.0f}" font-size="{z}" text-anchor="{w}" fill="{quiet}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{t}</text>' for a, b, z, w, t in labels)
-        s = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size[0]} {size[1]}" width="{size[0]}" height="{size[1]}"><style>.p{{stroke-dasharray:{L:.0f};animation:d {seconds}s {delay}s cubic-bezier(.45,.05,.35,1) both}}@keyframes d{{from{{stroke-dashoffset:{L:.0f}}}to{{stroke-dashoffset:0}}}}.q{{animation:q .5s {delay + seconds}s both}}@keyframes q{{from{{opacity:0}}}}@media(prefers-reduced-motion:reduce){{.p,.q{{animation:none}}}}</style><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{size[0]}" height="{size[1]}"><path class="p" d="M{f(X[::3], Y[::3])}" fill="none" stroke="#fff" stroke-width="{max(R) * 2 + 3:.1f}" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#m)" fill="{ink}" stroke="{ink}" stroke-width=".6" stroke-linejoin="round" d="{body}"/>{words}</svg>'''
+        s = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size[0]} {size[1]}" width="{size[0]}" height="{size[1]}"><style>.p{{stroke-dasharray:{L:.0f};animation:d {seconds}s {delay}s cubic-bezier(.45,.05,.35,1) both}}@keyframes d{{from{{stroke-dashoffset:{L:.0f}}}to{{stroke-dashoffset:0}}}}.q{{animation:q .5s {delay + seconds:.1f}s both}}@keyframes q{{from{{opacity:0}}}}@media(prefers-reduced-motion:reduce){{.p,.q{{animation:none}}}}</style><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{size[0]}" height="{size[1]}"><path class="p" d="M{f(X[::3], Y[::3])}" fill="none" stroke="#fff" stroke-width="{max(R) * 2 + 3:.1f}" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#m)" fill="{ink}" stroke="{ink}" stroke-width=".6" stroke-linejoin="round" d="{body}"/>{words}</svg>'''
         open(os.path.join(HERE, f'{name}-{theme}.svg'), 'w').write(s)
 
 
@@ -69,6 +69,8 @@ EASE = [[(.0, .12), (.12, .24)], [(.12, .24), (.24, .12)], [(.24, .12), (.12, .0
 
 if __name__ == '__main__':
     from line import write, SLANT, THIN, THICK
+    P, D, B, end = write('Mykhailo Khimich'); lean = lambda q: (q[0] + SLANT * q[1], q[1]); k = 1600 / (end + 5.2)
+    svg('name', [[lean(q) for q in P]], (1600, round(4.5 * k)), k, (2.4 * k, 2.8 * k), 3.6, .2, thin=THIN, thick=THICK, soft=.13, fade=2., dots=[lean(q) for q in D])
     P, D, B, end = write('TypeScript Swift Python C#', 1.5); lean = lambda q: (q[0] + SLANT * q[1], q[1]); k = 1600 / (end + 5.2)
     svg('languages', [[lean(q) for q in P]], (1600, round(4.1 * k)), k, (2.4 * k, 2.6 * k), 5, .6, thin=THIN + .004, thick=THICK + .004, soft=.13, fade=2., dots=[lean(q) for q in D], bars=[[lean(q) for q in b] for b in B])
     svg('fitcheck', FIT, (1600, 330), 97, (350, 268), 5.5, .4, fade=2.4)
